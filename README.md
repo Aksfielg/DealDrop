@@ -1,53 +1,106 @@
-# DealDrop - Smart Product Price Tracker
-### Watch here - https://youtu.be/HakXg-hFZ_c
+# Smart Product Price Tracker(https://deal-drop-mocha.vercel.app/)
 
-Track product prices across e-commerce sites and get alerts on price drops. Built with Next.js, Firecrawl, and Supabase.
+A Next.js app that tracks product prices across e‑commerce websites, stores price history, and sends alerts when prices drop. Designed for easy local development and deployment.
 
-## 🎯 Features
+## Features
 
-- 🔍 **Track Any Product** - Works with Amazon, Zara, Walmart, and more
-- 📊 **Price History Charts** - Interactive graphs showing price trends over time
-- 🔐 **Google Authentication** - Secure sign-in with Google OAuth
-- 🔄 **Automated Daily Checks** - Scheduled cron jobs check prices automatically
-- 📧 **Email Alerts** - Get notified when prices drop via Resend
+- Product tracking across multiple retailers (configurable scrapers)
+- Price history visualization with interactive charts
+- User authentication (Google OAuth via Supabase)
+- Scheduled price checks (cron endpoint using `pg_cron` or Next.js API route)
+- Email notifications for price drops via Resend
+- Modern UI built with shadcn/ui and Tailwind CSS
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-- **Next.js 16** - React framework with App Router
-- **Firecrawl** - Web data extraction API
-  - Handles JavaScript rendering
-  - Rotating proxies & anti-bot bypass
-  - Structured data extraction with AI
-  - Works across different e-commerce sites
-- **Supabase** - Backend platform
-  - PostgreSQL Database
-  - Google Authentication
-  - Row Level Security (RLS)
-  - pg_cron for scheduled jobs
-- **Resend** - Transactional emails
-- **shadcn/ui** - UI component library
-- **Recharts** - Interactive charts
-- **Tailwind CSS** - Styling
+- Next.js (App Router)
+- Supabase (Postgres, Auth, RLS)
+- Firecrawl (web scraping / JS rendering)
+- Resend (transactional email service)
+- Tailwind CSS and shadcn/ui
+- Recharts (charts)
 
-## 📋 Prerequisites
+## Quickstart — Local Development
 
-Before you begin, ensure you have:
+Prerequisites:
 
-- Node.js 18+ installed
-- A [Supabase](https://supabase.com) account
-- A [Firecrawl](https://firecrawl.dev) account
-- A [Resend](https://resend.com) account
-- Google OAuth credentials from [Google Cloud Console](https://console.cloud.google.com/)
+- Node.js 18+
+- A Supabase project and service role key
+- Firecrawl API key
+- Resend API key (optional for email testing)
 
-## 🚀 Setup Instructions
-
-### 1. Clone and Install
+1. Install dependencies
 
 ```bash
-git clone https://github.com/piyush-eon/smart-product-price-tracker.git
+git clone <your-repo-url>
 cd smart-product-price-tracker
 npm install
 ```
+
+2. Create a `.env` file in the project root. Example variables used by the app:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://your-supabase-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=anon-public-key
+SUPABASE_SERVICE_ROLE_KEY=service-role-key
+FIRECRAWL_API_KEY=fc_xxx
+RESEND_API_KEY=re_xxx
+GOOGLE_CLIENT_ID=xxx.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=xxx
+```
+
+3. Run the development server
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 to view the app.
+
+## Project Structure
+
+- `app/` — Next.js App Router pages and API routes
+  - `app/api/cron/check-prices/route.js` — price-checking cron endpoint
+- `components/` — React UI components
+- `lib/` — helpers for scraping, email, and utilities
+- `utils/supabase/` — Supabase client and server helpers
+
+## Scheduling & Cron
+
+The project includes a server endpoint at `app/api/cron/check-prices/route.js` that runs the price-check workflow. For production scheduling you can either:
+
+- Use `pg_cron` in your Supabase Postgres instance to call the cron job regularly, or
+- Use an external scheduler (Vercel Scheduled Functions, GitHub Actions, or a cron job on a server) to request the endpoint.
+
+## Environment & Secrets
+
+Keep secrets out of the repo. Use your host's secret management (Vercel, Netlify, or Supabase). The important env vars are listed above in the Quickstart section.
+
+## Deployment
+
+Recommended: deploy to Vercel. Ensure you add each env var in the Vercel Project settings. The app uses server-side routes and the App Router, which Vercel supports.
+
+## Contributing
+
+- Fork the repo, add a branch, and open a pull request.
+- Add tests for new functionality when possible.
+
+## Troubleshooting
+
+- If scrapers fail, verify your `FIRECRAWL_API_KEY` and check Firecrawl dashboard for blocked requests.
+- For email issues, confirm `RESEND_API_KEY` and check the Resend dashboard.
+
+## License
+
+This project is provided under the MIT License. See the `LICENSE` file for details.
+
+---
+
+If you'd like, I can also:
+
+- add example `.env.local` template file,
+- update `package.json` scripts for deployment,
+- or commit and push this README to your repo.
 
 ### 2. Supabase Setup
 

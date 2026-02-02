@@ -454,4 +454,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-Built with ❤️ by RoadsideCoder using Next.js, Firecrawl, and Supabase
+Built with ❤️ by Rishabh Chaudhary using Next.js, Firecrawl, and Supabase
